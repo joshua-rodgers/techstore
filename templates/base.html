@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TechMart - Electronics & Technology Store{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <span>Tech Deals - Save on the latest electronics</span>
+                <div class="top-links">
+                    <a href="#">About Us</a>
+                    {% if session.username %}
+                        <a href="#">Hello, {{ session.username }}</a>
+                        {% if session.role in ['employee', 'admin'] %}
+                            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                        {% endif %}
+                        <a href="{{ url_for('logout') }}">Logout</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}">My Account</a>
+                    {% endif %}
+                    <a href="#">Wishlist</a>
+                    <a href="#">Order Tracking</a>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <div class="container">
+                <div class="logo">
+                    <a href="{{ url_for('index') }}" style="text-decoration: none;">
+                        <h1>💻 TechMart</h1>
+                    </a>
+                </div>
+                <div class="search-bar">
+                    <form action="{{ url_for('search_products') }}" method="GET">
+                        <input type="text" name="q" placeholder="Search for products..." value="{{ request.args.get('q', '') }}">
+                        <button type="submit">Search</button>
+                    </form>
+                </div>
+                <div class="nav-icons">
+                    <a href="#">Compare</a>
+                    <a href="#">Wishlist</a>
+                    <a href="#">Cart (0)</a>
+                    <a href="{{ url_for('login') }}">Account</a>
+                </div>
+            </div>
+        </nav>
+        <div class="category-nav">
+            <div class="container">
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('all_products') }}">All Products</a>
+                <a href="{{ url_for('all_products', category='laptops') }}">Laptops</a>
+                <a href="{{ url_for('all_products', category='smartphones') }}">Smartphones</a>
+                <a href="{{ url_for('all_products', category='tablets') }}">Tablets</a>
+                <a href="{{ url_for('all_products', category='audio') }}">Audio</a>
+                <a href="{{ url_for('all_products', category='gaming') }}">Gaming</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 TechMart Electronics. All rights reserved. | SQL Injection Training Lab - Educational Purpose Only</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

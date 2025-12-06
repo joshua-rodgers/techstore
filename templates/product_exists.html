@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Product Found - TechMart{% endblock %}
+
+{% block content %}
+<div class="text-center" style="padding: 60px 0;">
+    <h2>✓ Product Found</h2>
+    <p style="margin-top: 20px; color: #666;">Product ID {{ product_id }} exists in our database.</p>
+    <p style="margin-top: 10px;">
+        <a href="{{ url_for('all_products') }}" class="btn" style="display: inline-block; width: auto; padding: 12px 30px;">Browse Products</a>
+    </p>
+</div>
+{% endblock %}

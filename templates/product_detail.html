@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - TechMart{% endblock %}
+
+{% block content %}
+<div class="product-detail">
+    <div class="product-detail-grid">
+        <div class="product-image-large">
+            📦
+        </div>
+        <div class="product-detail-info">
+            <span class="brand">{{ product.brand }}</span>
+            <h2>{{ product.name }}</h2>
+            <div class="rating">
+                {% for i in range(product.rating|int) %}★{% endfor %}
+                {{ "%.1f"|format(product.rating) }}
+            </div>
+            <div class="price">${{ "%.2f"|format(product.price) }}</div>
+            <p class="description">{{ product.description }}</p>
+            <p class="stock">In Stock: {{ product.stock }} units</p>
+            <button class="btn" onclick="addToCart({{ product.id }})">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="reviews-section">
+        <h3>Customer Reviews</h3>
+        {% for review in reviews %}
+        <div class="review">
+            <div class="review-header">
+                <span class="username">Customer Review</span>
+                <span class="rating">
+                    {% for i in range(review.rating) %}★{% endfor %}
+                </span>
+            </div>
+            <p class="comment">{{ review.comment }}</p>
+        </div>
+        {% endfor %}
+
+        {% if not reviews %}
+        <p>No reviews yet. Be the first to review this product!</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
