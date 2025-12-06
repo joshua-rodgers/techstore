@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}User Report - TechMart Admin{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>User Report</h2>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Created At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user[0] }}</td>
+                <td>{{ user[1] }}</td>
+                <td>{{ user[2] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if not users %}
+    <p class="text-center">No users found.</p>
+    {% endif %}
+
+    <div class="mt-20">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

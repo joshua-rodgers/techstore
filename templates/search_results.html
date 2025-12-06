@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Search Results - TechMart{% endblock %}
+
+{% block content %}
+<h2 class="mb-20">Search Results for "{{ search_term }}"</h2>
+
+<div class="product-grid">
+    {% for product in products %}
+    <a href="{{ url_for('product_detail', product_id=product[0]) }}" class="product-card">
+        <div class="product-image">
+            📦
+        </div>
+        <div class="product-info">
+            <span class="brand">{{ product[5] }}</span>
+            <h4>{{ product[1] }}</h4>
+            <div class="rating">
+                {% for i in range(product[6]|int) %}★{% endfor %}
+                {{ "%.1f"|format(product[6]) }}
+            </div>
+            <div class="price">${{ "%.2f"|format(product[3]) }}</div>
+            <div class="stock">{{ product[4] }} in stock</div>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+
+{% if not products %}
+<p class="text-center">No products found matching your search.</p>
+{% endif %}
+{% endblock %}

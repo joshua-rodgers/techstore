@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Reviews - TechMart{% endblock %}
+
+{% block content %}
+<div class="reviews-section">
+    <h2 class="mb-20">Customer Reviews</h2>
+
+    {% for review in reviews %}
+    <div class="review">
+        <div class="review-header">
+            <span class="username">{{ review[2] }}</span>
+            <span class="rating">
+                {% for i in range(review[1]) %}★{% endfor %}
+            </span>
+        </div>
+        <p class="comment">{{ review[0] }}</p>
+        <p style="font-size: 12px; color: #999; margin-top: 10px;">Product: {{ review[3] }}</p>
+    </div>
+    {% endfor %}
+
+    {% if not reviews %}
+    <p class="text-center">No reviews found.</p>
+    {% endif %}
+</div>
+{% endblock %}
